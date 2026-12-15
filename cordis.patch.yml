@@ -1,0 +1,4 @@
+- insert:
+    - id: bunny-coordinator
+      name: '@local/bunny-coordinator'
+      config: {}

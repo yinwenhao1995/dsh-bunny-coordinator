@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bunny coordinator",
+    "description": "Task spaces, delegated assignments with a slot-aware queue, a working-state ledger, long-term memory and helper agents for multi-workline sessions.",
+    "detail": "docs/DETAIL.md"
+  }
+}

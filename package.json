@@ -1,0 +1,20 @@
+{
+  "name": "@local/bunny-coordinator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-workline coordinator for DSH: task spaces, delegated assignments and a slot-aware queue.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "files": ["src", "locale", "docs", "icon.svg", "cordis.patch.yml"],
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/unit test/integration",
+    "test:unit": "node --test test/unit"
+  },
+  "engines": { "node": ">=22" }
+}

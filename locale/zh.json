@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bunny 协调器",
+    "description": "面向多工作线会话的任务空间、带并发队列的委派任务、工作状态账本、长期记忆与辅助子代理。",
+    "detail": "docs/DETAIL.md"
+  }
+}
