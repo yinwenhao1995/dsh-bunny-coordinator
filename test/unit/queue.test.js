@@ -1,3 +1,8 @@
+/**
+ * 测试集：队列策略（src/service/queue.service.js）。
+ *
+ * 覆盖构造参数校验、只有执行中的任务占槽、队列是否已满、下一个任务与排队位置。
+ */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { QueueService } from '../../src/service/queue.service.js';

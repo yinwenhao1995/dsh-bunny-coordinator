@@ -1,3 +1,8 @@
+/**
+ * 测试集：数据目录健康检查（src/store/health.service.js）。
+ *
+ * 覆盖损坏 JSON 被点名、可解析文档的条目计数，以及空目录被视为健康。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';

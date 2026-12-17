@@ -1,3 +1,9 @@
+/**
+ * 测试集：任务工具（src/tools/assignment.tools.js）。
+ *
+ * 覆盖 bunny_assignment_events 的事件历史与回传内容、bunny_assignment_list 的过滤，
+ * 以及查询不存在的任务时的错误。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

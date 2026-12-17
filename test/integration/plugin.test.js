@@ -1,3 +1,9 @@
+/**
+ * 集成测试：插件整体装配（src/index.js）。
+ *
+ * 用最小宿主跑一遍真实流程：注册工具与命令、创建工作线、派发两个任务观察排队、
+ * 完成一个后下一个接替、向任务追加消息，最后执行 /space 命令。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

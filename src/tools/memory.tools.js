@@ -1,9 +1,23 @@
+/**
+ * 记忆工具集。
+ *
+ * 所属模块：tools。
+ * 职责：注册 bunny_memory_add（记录一条长期事实，重复内容被忽略）与 bunny_memory_list
+ * （按分区渲染）。
+ * 副作用：add 写 memory.json。
+ */
 import { MEMORY_SECTIONS, renderMemory } from '../domain/memory.js';
 
 /**
  * Memory tools: what the coordinator learned about the user that outlives a task.
  * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
  * @param {{ memory: import('../store/memory.repo.js').MemoryRepo, now: () => number }} deps
+ */
+/**
+ * 注册 bunny_memory_add 与 bunny_memory_list。
+ * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
+ * @param {{ memory: import('../store/memory.repo.js').MemoryRepo, now: () => number }} deps
+ * @returns {() => void}
  */
 export function registerMemoryTools(ctx, deps) {
   const { memory, now } = deps;

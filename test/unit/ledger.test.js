@@ -1,3 +1,8 @@
+/**
+ * 测试集：工作状态账本（src/domain/ledger.js 与 src/store/ledger.repo.js）。
+ *
+ * 覆盖条目规范化、替换后旧行保留为历史、关闭原因，以及 operationId 重放不重复写入。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

@@ -1,3 +1,8 @@
+/**
+ * 测试集：报告渲染（src/domain/report.js）。
+ *
+ * 覆盖任务板排序与等待点名、空任务板、完成但无结论的警告、等待用户的提示与交接行。
+ */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { renderBoard, renderHandoff, renderTaskReport } from '../../src/domain/report.js';

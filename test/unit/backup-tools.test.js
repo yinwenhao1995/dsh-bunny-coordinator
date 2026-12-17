@@ -1,3 +1,8 @@
+/**
+ * 测试集：备份工具（src/tools/backup.tools.js）。
+ *
+ * 覆盖 bunny_backup 的创建与恢复：恢复前自动保存当前状态，恢复后文件内容回到备份时。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

@@ -1,3 +1,11 @@
+/**
+ * 增量摘要工具。
+ *
+ * 所属模块：tools。
+ * 职责：注册 bunny_assignment_digest：对比本会话的基线，输出任务板变化；advance 为真时
+ * 把当前快照记为已投递。
+ * 副作用：advance 时写入 delivery-baseline.json。
+ */
 import { diffSnapshots, renderDigest, snapshotOf } from '../domain/digest.js';
 
 /**
@@ -6,6 +14,12 @@ import { diffSnapshots, renderDigest, snapshotOf } from '../domain/digest.js';
  *
  * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
  * @param {{ repo: import('../store/assignment.repo.js').AssignmentRepo, baseline: import('../store/baseline.repo.js').BaselineRepo }} deps
+ */
+/**
+ * 注册 bunny_assignment_digest。
+ * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
+ * @param {{ repo: import('../store/assignment.repo.js').AssignmentRepo, baseline: import('../store/baseline.repo.js').BaselineRepo }} deps
+ * @returns {() => void}
  */
 export function registerDigestTools(ctx, deps) {
   const { repo, baseline } = deps;

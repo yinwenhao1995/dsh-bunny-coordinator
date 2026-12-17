@@ -1,3 +1,8 @@
+/**
+ * 测试集：备份服务（src/store/backup.service.js）。
+ *
+ * 覆盖备份后恢复原内容，以及非法备份 id（含 .. 或路径分隔符）不能逃出 backups 目录。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

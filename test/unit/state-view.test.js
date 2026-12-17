@@ -1,3 +1,8 @@
+/**
+ * 测试集：状态块（src/domain/state-view.js）。
+ *
+ * 覆盖空状态仍是合法块、任务计数、每个工作线的未终结任务数，以及终态任务不计入 open。
+ */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { renderStateView } from '../../src/domain/state-view.js';

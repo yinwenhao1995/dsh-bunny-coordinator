@@ -1,3 +1,8 @@
+/**
+ * 测试集：文件日志（src/logger.js）。
+ *
+ * 覆盖行格式（时间、级别、模块、上下文）、级别过滤、按大小滚动，以及循环上下文不抛错。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';

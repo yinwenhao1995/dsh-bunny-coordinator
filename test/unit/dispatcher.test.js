@@ -1,3 +1,9 @@
+/**
+ * 测试集：派发器（src/service/dispatcher.service.js）。
+ *
+ * 覆盖建会话与发首条消息、本轮结束事件与通知、revision 决定去重键、无模型时用宿主默认，
+ * 以及空间简报和任务提示词的内容。
+ */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createAgentDispatcher, taskPrompt } from '../../src/service/dispatcher.service.js';

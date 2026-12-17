@@ -1,3 +1,9 @@
+/**
+ * 测试集：工具与命令定义完整性。
+ *
+ * 装配插件后逐个检查：工具都有 execute、parameters、输出 schema 与 render、非空描述；
+ * 命令名合法、有 handler 与描述；同时覆盖 dataDir 为空白时的启动错误。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

@@ -1,3 +1,9 @@
+/**
+ * 测试集：回合预算工具（src/tools/round.tools.js）。
+ *
+ * 覆盖 bunny_round_step 与 bunny_round_reset：普通调用计数、免费调用不计数、
+ * 第三回合提醒、reset 后重新从零计数。
+ */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { RoundBudget } from '../../src/domain/round-budget.js';

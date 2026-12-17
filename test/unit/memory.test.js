@@ -1,3 +1,8 @@
+/**
+ * 测试集：记忆（src/domain/memory.js 与 src/store/memory.repo.js）。
+ *
+ * 覆盖未知分区回退到 user、同分区同文本只存一条、跨分区算不同事实，以及分组渲染。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

@@ -1,3 +1,10 @@
+/**
+ * 插件入口与组装。
+ *
+ * 所属模块：根（package.json 的 exports 指向这里）。
+ * 职责：apply 读取配置、创建日志与各仓库/服务，并把工具、命令和提示词段落注册到 DSH 上下文。
+ * 副作用：写插件数据目录（日志与 JSON 文档）、按需创建/停止 agent 会话。
+ */
 import { registerCommands } from './commands/index.js';
 import { renderTaskReport } from './domain/report.js';
 import { RoundBudget } from './domain/round-budget.js';
@@ -23,7 +30,9 @@ import { SpaceRepo } from './store/space.repo.js';
 import { registerAssignmentTools } from './tools/assignment.tools.js';
 import { registerSpaceTools } from './tools/space.tools.js';
 
+/** 插件名，DSH 用来标识这个插件。 */
 export const name = 'bunny-coordinator';
+/** 声明依赖的宿主服务：工具、命令、子代理和系统提示；缺少任何一项时插件不会加载。 */
 export const inject = ['tools', 'commands', 'agents', 'systemPrompt'];
 
 /**
@@ -32,6 +41,19 @@ export const inject = ['tools', 'commands', 'agents', 'systemPrompt'];
  *
  * @param {any} ctx
  * @param {{ dataDir?: string, maxActive?: number }} [config]
+ */
+/**
+ * 组装并激活插件。
+ *
+ * - dataDir 为空字符串时直接抛错；maxActive 默认 20；
+ * - 所有仓库共享同一个 JsonStore，因此写入彼此串行；
+ * - 每个注册都包在 ctx.effect 中，插件卸载时自动释放；
+ * - dispatcher 在本轮结束时把任务报告回派发它的会话，helper 则回报给发起会话。
+ *
+ * @param {any} ctx DSH 插件上下文，提供 tools / commands / agents / systemPrompt 与 effect。
+ * @param {{ dataDir?: string, maxActive?: number, logLevel?: string, taskModel?: { provider: string, model: string, reasoningEffort?: string }, roundBudget?: boolean, requireVerdict?: boolean, coordinatorSessionId?: string }} [config]
+ * @returns {void}
+ * @throws {Error} dataDir 为空白时抛出。
  */
 export function apply(ctx, config = {}) {
   const dataDir = (config.dataDir ?? '.bunny-coordinator').trim();

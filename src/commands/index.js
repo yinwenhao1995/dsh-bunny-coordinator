@@ -1,3 +1,11 @@
+/**
+ * 人类使用的斜杠命令。
+ *
+ * 所属模块：commands。
+ * 职责：注册 /space（列出工作线或查看某条的简报）与 /tasks（列出任务或查看某条的事件与回传）。
+ * 这些命令直接运行在 agent 上，不会变成模型消息，因此是查看协调者状态最便宜的方式。
+ * 副作用：只读；返回一个逆序释放所有注册的函数。
+ */
 import { compareQueueOrder } from '../domain/assignment.js';
 
 /**
@@ -6,6 +14,12 @@ import { compareQueueOrder } from '../domain/assignment.js';
  *
  * @param {{ commands: { register: (definition: unknown) => (() => void) | void } }} ctx
  * @param {{ spaces: import('../store/space.repo.js').SpaceRepo, repo: import('../store/assignment.repo.js').AssignmentRepo }} deps
+ */
+/**
+ * 注册 /space 与 /tasks 两个命令。
+ * @param {{ commands: { register: (definition: unknown) => (() => void) | void } }} ctx
+ * @param {{ spaces: import('../store/space.repo.js').SpaceRepo, repo: import('../store/assignment.repo.js').AssignmentRepo }} deps
+ * @returns {() => void} 逆序释放所有命令注册。
  */
 export function registerCommands(ctx, deps) {
   const { spaces, repo } = deps;

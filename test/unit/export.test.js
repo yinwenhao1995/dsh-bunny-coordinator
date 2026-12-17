@@ -1,3 +1,8 @@
+/**
+ * 测试集：Markdown 导出（src/domain/export.js 与 src/tools/export.tools.js）。
+ *
+ * 覆盖空工作区仍有全部小节、只导出活跃的工作状态条目，以及传 file_path 时落盘。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';

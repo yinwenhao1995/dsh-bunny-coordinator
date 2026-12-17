@@ -1,3 +1,8 @@
+/**
+ * 测试集：斜杠命令（src/commands/index.js）。
+ *
+ * 覆盖 /space 与 /tasks 的列表、详情（简报 / 事件回传）、缺省输入与错误分支。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

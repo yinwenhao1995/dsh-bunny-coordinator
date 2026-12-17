@@ -1,3 +1,9 @@
+/**
+ * 测试集：任务服务主流程（src/service/assignment.service.js）。
+ *
+ * 覆盖并发上限与排队位置、引导执行中的任务、派发失败记为 failed、依赖校验与等待、
+ * 优先级排序、消息并入指令，以及取消后释放槽位。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

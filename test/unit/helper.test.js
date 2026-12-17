@@ -1,3 +1,9 @@
+/**
+ * 测试集：助手服务（src/service/helper.service.js）。
+ *
+ * 覆盖 explore 的独立会话与后台回报、同毫秒启动的 id 唯一性、verify 提示词内容，
+ * 以及空输入在创建会话之前就被拒绝。
+ */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHelperService, helperPrompt } from '../../src/service/helper.service.js';

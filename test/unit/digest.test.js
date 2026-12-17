@@ -1,3 +1,8 @@
+/**
+ * 测试集：增量摘要（src/domain/digest.js）。
+ *
+ * 覆盖快照、前后差集（新增 / 变化 / 移除），以及无变化时只渲染一行提示。
+ */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { diffSnapshots, renderDigest, snapshotOf } from '../../src/domain/digest.js';

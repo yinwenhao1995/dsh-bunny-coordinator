@@ -1,3 +1,10 @@
+/**
+ * 文件日志。
+ *
+ * 所属模块：根（被 index.js 用来记录插件生命周期与任务变化）。
+ * 职责：按级别过滤、按大小滚动、串行写入；格式化失败时退化为可读文本。
+ * 副作用：写 <dir>/coordinator.log（必要时创建目录，超限时把旧文件改名为 .1）。
+ */
 import { appendFile, mkdir, rename, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -12,6 +19,17 @@ const LEVELS = Object.freeze(['debug', 'info', 'warn', 'error']);
  * Never pass secrets, tokens or identity numbers as context; callers own that.
  *
  * @param {{ dir: string, level?: string, maxBytes?: number, now?: () => Date }} options
+ */
+/**
+ * 创建文件日志器。
+ *
+ * 每条日志一行：时间戳、级别、模块名、消息与可选上下文。写入串行，滚动时先把旧文件
+ * 改名为 .1；任何文件系统错误都被吞掉，日志绝不能把正常的工具调用变成失败。
+ * 不要把密钥、令牌或身份号码放进上下文，这由调用方负责。
+ *
+ * @param {{ dir: string, level?: string, maxBytes?: number, now?: () => Date }} options
+ *   level 默认 info，maxBytes 默认 1 MiB。
+ * @returns {{ file: string, child: (module: string) => { debug: Function, info: Function, warn: Function, error: Function }, settled: () => Promise<void> }}
  */
 export function createLogger(options) {
   const file = join(options.dir, 'coordinator.log');
@@ -43,6 +61,11 @@ export function createLogger(options) {
   }
 
   /** @param {string} module */
+  /**
+   * 生成绑定到某个模块名的子记录器：debug/info/warn/error 都转给 write。
+   * @param {string} module
+   * @returns {{ debug: Function, info: Function, warn: Function, error: Function }}
+   */
   const child = (module) => ({
     debug: (message, context) => write('debug', module, message, context),
     info: (message, context) => write('info', module, message, context),
@@ -54,6 +77,11 @@ export function createLogger(options) {
 }
 
 /** JSON when possible, a readable fallback otherwise (cycles, functions). */
+/**
+ * 把上下文渲染成 JSON；循环引用、函数等无法序列化时退回 String()。
+ * @param {unknown} context
+ * @returns {string}
+ */
 function renderContext(context) {
   try {
     return JSON.stringify(context);

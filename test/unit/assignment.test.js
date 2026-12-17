@@ -1,3 +1,8 @@
+/**
+ * 测试集：任务领域逻辑（src/domain/assignment.js）。
+ *
+ * 覆盖槽位判定、队列顺序、启动条件、等待任务不占槽，以及终态不可再迁移。
+ */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assertTransition, canStart, canTransition, holdsSlot, nextQueued, occupiedCount } from '../../src/domain/assignment.js';

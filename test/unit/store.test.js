@@ -1,3 +1,9 @@
+/**
+ * 测试集：持久化（src/store 下的 JsonStore、SpaceRepo、AssignmentRepo）。
+ *
+ * 覆盖并发 update 串行化且不留临时文件、简报随 goal 同步、过期 revision 冲突
+ * 带出当前内容，以及事件表对重放去重。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

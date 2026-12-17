@@ -1,3 +1,11 @@
+/**
+ * 委派任务工具集（模型可调用）。
+ *
+ * 所属模块：tools。
+ * 职责：把 AssignmentService 与任务仓库暴露成 bunny_assignment_* 工具：创建、追加、
+ * 汇总、取消、停止、重试、复核、等待、恢复，以及事件与列表查询。
+ * 副作用：除 events / list 外都会写数据，并可能启动或停止会话。
+ */
 import { compareQueueOrder } from '../domain/assignment.js';
 
 /**
@@ -5,6 +13,12 @@ import { compareQueueOrder } from '../domain/assignment.js';
  *
  * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
  * @param {{ assignments: import('../service/assignment.service.js').AssignmentService, repo: import('../store/assignment.repo.js').AssignmentRepo }} deps
+ */
+/**
+ * 注册全部任务工具。每个工具都声明文本输出；返回的 disposer 在插件卸载时逐个释放。
+ * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
+ * @param {{ assignments: import('../service/assignment.service.js').AssignmentService, repo: import('../store/assignment.repo.js').AssignmentRepo }} deps
+ * @returns {() => void}
  */
 export function registerAssignmentTools(ctx, deps) {
   const { assignments, repo } = deps;

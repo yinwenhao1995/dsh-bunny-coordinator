@@ -4,10 +4,20 @@
  * purpose: it is re-sent whenever anything in it changes.
  */
 
+/**
+ * 状态块（模块级说明）：协调者每轮读到的紧凑状态，包含有哪些工作线、任务板概况、
+ * 哪些任务在等用户。故意保持简短，因为它一有变化就会整体重发。
+ */
 import { TERMINAL_STATES } from './contracts.js';
 
 /**
  * @param {{ spaces: Array<{ id: string, name: string }>, tasks: Array<{ id: string, spaceId: string, state: string, title: string }> }} input
+ */
+/**
+ * 渲染 <coordinator-state> 块：工作线列表（含每条工作线的未终结任务数）与任务计数，
+ * 然后每个任务一行。终态任务不计入 open。
+ * @param {{ spaces: Array<{ id: string, name: string }>, tasks: Array<{ id: string, spaceId: string, state: string, title: string }> }} input
+ * @returns {string}
  */
 export function renderStateView(input) {
   const { spaces, tasks } = input;

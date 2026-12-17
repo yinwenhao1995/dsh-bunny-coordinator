@@ -1,3 +1,9 @@
+/**
+ * 测试集：工具表面装配（src/index.js 的 apply）。
+ *
+ * 在最小宿主中检查注册出的工具与命令：全部带 bunny_ 前缀、无重名、关键工具齐全，
+ * 命令只有 space 与 tasks。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

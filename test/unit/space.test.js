@@ -1,3 +1,9 @@
+/**
+ * 测试集：工作线与简报（src/domain/space.js 与 src/store/space.repo.js）。
+ *
+ * 覆盖输入规范化、简报的渲染/解析往返与修订号稳定性、手改文本的容错，
+ * 以及归档只隐藏不删除。
+ */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { testTmpBase } from '../helpers/tmp.js';

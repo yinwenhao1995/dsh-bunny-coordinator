@@ -1,9 +1,24 @@
 /**
+ * 工作线工具集。
+ *
+ * 所属模块：tools。
+ * 职责：注册 bunny_space_list / create / update / archive / link_session 以及
+ * bunny_space_context_read / write；context_write 用 revision 做乐观并发，
+ * 冲突时把当前简报原样返回。
+ * 副作用：除 list / context_read 外都会写 spaces.json。
+ */
+/**
  * Space tools: the coordinator's own work items.
  * Every registration is owned by the caller's effect, so an unload removes it.
  *
  * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
  * @param {{ spaces: import('../store/space.repo.js').SpaceRepo, now: () => number }} deps
+ */
+/**
+ * 注册全部工作线工具。每个注册都由调用方的 effect 托管，卸载时自动移除。
+ * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
+ * @param {{ spaces: import('../store/space.repo.js').SpaceRepo, now: () => number }} deps
+ * @returns {() => void}
  */
 export function registerSpaceTools(ctx, deps) {
   const { spaces, now } = deps;

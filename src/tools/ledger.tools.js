@@ -1,3 +1,11 @@
+/**
+ * 工作状态工具集。
+ *
+ * 所属模块：tools。
+ * 职责：注册 bunny_working_state_add / list / close：记录跨任务的纠正、约束、开放问题与
+ * 上下文缺口，列出活跃条目，或按原因关闭条目（条目保留为历史）。
+ * 副作用：add / close 写 ledger.json。
+ */
 import { activeEntries } from '../domain/ledger.js';
 
 /**
@@ -6,6 +14,12 @@ import { activeEntries } from '../domain/ledger.js';
  *
  * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
  * @param {{ ledger: import('../store/ledger.repo.js').LedgerRepo, now: () => number }} deps
+ */
+/**
+ * 注册 bunny_working_state_add / list / close。
+ * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
+ * @param {{ ledger: import('../store/ledger.repo.js').LedgerRepo, now: () => number }} deps
+ * @returns {() => void}
  */
 export function registerLedgerTools(ctx, deps) {
   const { ledger, now } = deps;

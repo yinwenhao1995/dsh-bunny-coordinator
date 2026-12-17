@@ -1,3 +1,8 @@
+/**
+ * 测试集：回合预算（src/domain/round-budget.js）。
+ *
+ * 覆盖免费工具判定、三回合提醒一次、六回合拦截，以及关闭拦截后仍然计数。
+ */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { RoundBudget, isFreeTool } from '../../src/domain/round-budget.js';

@@ -1,3 +1,9 @@
+/**
+ * 测试集：复核闸门与等待/恢复流程（src/service/assignment.service.js）。
+ *
+ * 覆盖等待中的任务释放槽位并能重新入队、失败任务可重试而完成任务不可，
+ * 以及开启 requireVerdict 后只有通过复核才能完成。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';

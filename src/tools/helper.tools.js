@@ -1,7 +1,20 @@
 /**
+ * 助手工具集。
+ *
+ * 所属模块：tools。
+ * 职责：注册 bunny_explore（只读调查）与 bunny_verify（核实说法）。
+ * 两者只启动助手会话并在后台回报，不占任务槽位、不产出交付物。
+ */
+/**
  * Helper tools: quick read-only investigation and verification.
  * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
  * @param {{ helpers: ReturnType<import('../service/helper.service.js').createHelperService> }} deps
+ */
+/**
+ * 注册 bunny_explore 与 bunny_verify。
+ * @param {{ tools: { register: (tool: unknown) => (() => void) | void } }} ctx
+ * @param {{ helpers: ReturnType<import('../service/helper.service.js').createHelperService> }} deps
+ * @returns {() => void}
  */
 export function registerHelperTools(ctx, deps) {
   const { helpers } = deps;

@@ -2,6 +2,12 @@
  * A readable export of everything the coordinator keeps. It is a report, not a
  * backup: backups copy the JSON, this renders it for a person.
  */
+/**
+ * 导出（模块级说明）。
+ *
+ * 把协调者保存的全部内容渲染成一份 Markdown 报告。这是给人看的报告，不是备份：
+ * 备份复制 JSON 原文，这里只做可读呈现。写文件由 tools/export.tools.js 负责。
+ */
 
 /**
  * @param {{
@@ -11,6 +17,16 @@
  *   memory: Array<{ section: string, text: string }>,
  *   nowMs: number
  * }} input
+ */
+/**
+ * 渲染整份工作区导出。
+ *
+ * 顺序固定：标题与生成时间、Spaces、Tasks、当前有效的工作状态、Memory。空集合输出
+ * `_none_` 占位；工作状态只导出 active 条目；任务的 deliverable 缩进列在任务行下。
+ * 纯函数：不读写文件，只返回 Markdown 文本。
+ *
+ * @param {{ spaces: Array<object>, tasks: Array<object>, ledger: Array<object>, memory: Array<object>, nowMs: number }} input
+ * @returns {string}
  */
 export function renderWorkspace(input) {
   const lines = ['# Bunny coordinator export', '', `generated: ${new Date(input.nowMs).toISOString()}`, ''];

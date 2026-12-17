@@ -1,3 +1,9 @@
+/**
+ * 测试集：队列边界（src/service/assignment.service.js 与 src/domain/assignment.js）。
+ *
+ * 覆盖依赖优先于优先级、依赖被取消后解除阻塞、并发上限只数执行中的任务，
+ * 以及 nextQueued 跳过依赖未完成的任务。
+ */
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
